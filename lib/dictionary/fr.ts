@@ -67,6 +67,8 @@ export const fr: Dictionary = {
     login: "Connexion",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
+    /** Link to the blog (header, mobile menu, footer). */
+    blog: "Blog",
   },
 
   home: {
@@ -651,6 +653,39 @@ export const fr: Dictionary = {
       "Découvrez en deux minutes environ comment smiit Analytics transforme vos données bexio en tableaux de bord prêts à l'emploi : chiffre d'affaires, liquidités, créances, projets et questions à l'IA.",
     intro:
       "Comment vos données bexio deviennent un reporting prêt à l'emploi : tableaux de bord, rapports personnalisés et réponses de l'IA à vos questions.",
+  },
+
+  blog: {
+    meta: {
+      title: "Blog sur le reporting bexio : produit, fonctions, pratique",
+      description:
+        "Articles sur smiit Analytics : stratégie produit, nouvelles fonctionnalités et retours d'expérience sincères sur le reporting et les analyses pour bexio.",
+    },
+    eyebrow: "Blog",
+    title: "Dans les coulisses de *smiit Analytics*",
+    intro:
+      "Comment nous développons smiit Analytics, ce qui est nouveau et ce que nous apprenons en chemin : stratégie produit, fonctionnalités et retours d'expérience sur le reporting pour bexio.",
+    count: { one: "1 article", other: "{n} articles" },
+    filterLabel: "Filtrer les articles par catégorie",
+    all: "Tous",
+    categories: { productStrategy: "Stratégie produit", features: "Fonctionnalités", experience: "Retours d'expérience" },
+    emptyCategory: "Cette catégorie ne contient pas encore d'articles. Revenez bientôt.",
+    readArticle: "Lire l'article",
+    backToOverview: "Tous les articles",
+    contents: "Sommaire",
+    by: "par",
+    readingTime: "{n} min de lecture",
+    faq: "Questions fréquentes",
+    sources: "Sources et lectures complémentaires",
+    citation: "Source {n}",
+    breadcrumb: "Fil d'Ariane",
+    cta: {
+      title: "Analysez *vous-même* vos données bexio",
+      text: "Connectez bexio en 5 minutes et voyez immédiatement chiffre d'affaires, bilan et cash-flow. Gratuit pendant 30 jours.",
+      button: "Essai gratuit de 30 jours",
+    },
+    date: "{day} {month} {year}",
+    months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
   },
 
   error: {

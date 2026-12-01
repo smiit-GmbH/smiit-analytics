@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
+import { plainProse, type BlogFaqItem, type BlogPost } from "@/lib/blog"
 import { getDictionary } from "@/lib/dictionary"
-import { HTML_LANG, OG_LOCALE, defaultLocale, type Locale } from "@/lib/i18n"
+import { HTML_LANG, OG_LOCALE, defaultLocale, locales, type Locale } from "@/lib/i18n"
 import { marketplaceReviews } from "@/lib/links"
 import { PRICING, type Billing } from "@/lib/pricing"
 import { plain } from "@/lib/rich"
-import { SECTIONS, routeLocales, routePath, type Route } from "@/lib/routes"
+import { SECTIONS, blogPostPath, routeLocales, routePath, type Route } from "@/lib/routes"
 import { COMPANY, SITE, SITE_URL } from "@/lib/site"
 import { fill } from "@/lib/text"
 
@@ -19,44 +20,90 @@ type PageMetadataInput = {
   noindex?: boolean
 }
 
-/** Canonical + hreflang alternates of a route — only the languages it exists in (x-default = default locale, or the
- *  route's first language when it has no default-locale version). */
-export function alternates(lang: Locale, route: Route): Metadata["alternates"] {
-  const langs = routeLocales(route)
+/** Canonical + hreflang alternates of a page that exists in `langs` at `pathOf(lang)` (x-default = default locale,
+ *  or the first language when there is no default-locale version). */
+function pathAlternates(lang: Locale, langs: readonly Locale[], pathOf: (l: Locale) => string): Metadata["alternates"] {
   const fallback = langs.includes(defaultLocale) ? defaultLocale : langs[0]
   return {
-    canonical: routePath(lang, route),
+    canonical: pathOf(lang),
     languages: {
-      ...Object.fromEntries(langs.map((l) => [l, routePath(l, route)])),
-      "x-default": routePath(fallback, route),
+      ...Object.fromEntries(langs.map((l) => [l, pathOf(l)])),
+      "x-default": pathOf(fallback),
     },
+  }
+}
+
+/** Canonical + hreflang alternates of a route — only the languages it exists in. */
+export function alternates(lang: Locale, route: Route): Metadata["alternates"] {
+  return pathAlternates(lang, routeLocales(route), (l) => routePath(l, route))
+}
+
+/** Canonical + hreflang alternates of a blog post (every post exists in every language). */
+export function blogPostAlternates(lang: Locale, slug: string): Metadata["alternates"] {
+  return pathAlternates(lang, locales, (l) => blogPostPath(l, slug))
+}
+
+/** Title, description, alternates, Open Graph and Twitter card – shared by all page types. */
+function pageMetadata({
+  lang,
+  langs,
+  pageAlternates,
+  title,
+  description,
+  noindex,
+  article,
+}: {
+  lang: Locale
+  langs: readonly Locale[]
+  pageAlternates: Metadata["alternates"]
+  title: string
+  description: string
+  noindex?: boolean
+  article?: { publishedTime: string; modifiedTime: string; authors: string[]; section: string; tags: string[] }
+}): Metadata {
+  const dict = getDictionary(lang)
+  const image = { url: ogImagePath(lang), width: 1200, height: 630, alt: dict.meta.ogImageAlt }
+  const common = {
+    locale: OG_LOCALE[lang],
+    alternateLocale: langs.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
+    siteName: SITE.name,
+    url: pageAlternates?.canonical as string,
+    title,
+    description,
+    images: [image],
+  }
+  return {
+    title,
+    description,
+    alternates: pageAlternates,
+    openGraph: article ? { ...common, type: "article", ...article } : { ...common, type: "website" },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: noindex ? { index: false, follow: true } : undefined,
   }
 }
 
 /** Title, description, canonical, hreflang, Open Graph and Twitter card of a page. */
 export function buildPageMetadata({ lang, route, title, description, noindex }: PageMetadataInput): Metadata {
-  const dict = getDictionary(lang)
-  const url = routePath(lang, route)
-  const image = { url: ogImagePath(lang), width: 1200, height: 630, alt: dict.meta.ogImageAlt }
-  return {
-    title,
-    description,
-    alternates: alternates(lang, route),
-    openGraph: {
-      type: "website",
-      locale: OG_LOCALE[lang],
-      alternateLocale: routeLocales(route)
-        .filter((l) => l !== lang)
-        .map((l) => OG_LOCALE[l]),
-      siteName: SITE.name,
-      url,
-      title,
-      description,
-      images: [image],
+  return pageMetadata({ lang, langs: routeLocales(route), pageAlternates: alternates(lang, route), title, description, noindex })
+}
+
+/** Metadata of a blog post: like a page, plus Open Graph article fields. */
+export function buildBlogPostMetadata(lang: Locale, post: BlogPost): Metadata {
+  const text = post.text[lang]
+  return pageMetadata({
+    lang,
+    langs: locales,
+    pageAlternates: blogPostAlternates(lang, post.slug),
+    title: text.metaTitle,
+    description: text.metaDescription,
+    article: {
+      publishedTime: post.datePublished,
+      modifiedTime: post.dateModified,
+      authors: [post.author],
+      section: getDictionary(lang).blog.categories[post.category],
+      tags: text.keywords,
     },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-    robots: noindex ? { index: false, follow: true } : undefined,
-  }
+  })
 }
 
 /* ── structured data ─────────────────────────────────────────────────── */
@@ -158,7 +205,8 @@ export function buildFaqJsonLd(lang: Locale) {
   }
 }
 
-type BreadcrumbItem = { name: string; route: Route }
+/** A breadcrumb step: a route, or a path below the locale (blog posts). */
+type BreadcrumbItem = { name: string } & ({ route: Route } | { path: string })
 
 /** The demo video as a schema.org VideoObject (the /<lang>/demo/ page): lets search engines show it as a video result. */
 export function buildDemoVideoJsonLd(lang: Locale, video: { src: string; uploadDate: string; duration: string }) {
@@ -179,7 +227,7 @@ export function buildDemoVideoJsonLd(lang: Locale, video: { src: string; uploadD
 }
 
 export function buildBreadcrumbJsonLd(lang: Locale, items: BreadcrumbItem[]) {
-  const all = [{ name: getDictionary(lang).meta.home, route: "home" as Route }, ...items]
+  const all: BreadcrumbItem[] = [{ name: getDictionary(lang).meta.home, route: "home" }, ...items]
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -187,7 +235,45 @@ export function buildBreadcrumbJsonLd(lang: Locale, items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: index + 1,
       name: plain(item.name).replace(/­/g, ""),
-      item: `${SITE_URL}${routePath(lang, item.route)}`,
+      item: `${SITE_URL}${"route" in item ? routePath(lang, item.route) : item.path}`,
+    })),
+  }
+}
+
+/** A blog post as a schema.org BlogPosting. */
+export function buildBlogPostingJsonLd(lang: Locale, post: BlogPost) {
+  const text = post.text[lang]
+  const url = `${SITE_URL}${blogPostPath(lang, post.slug)}`
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: text.title,
+    description: text.metaDescription,
+    image: `${SITE_URL}${post.cover.src}`,
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
+    inLanguage: HTML_LANG[lang],
+    articleSection: getDictionary(lang).blog.categories[post.category],
+    keywords: text.keywords.join(", "),
+    author: { "@type": "Person", name: post.author, worksFor: { "@id": ORG_ID } },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": `${SITE_URL}${routePath(lang)}#website` },
+  }
+}
+
+/** The FAQ below a blog post. */
+export function buildBlogFaqJsonLd(lang: Locale, faq: BlogFaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: HTML_LANG[lang],
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: plainProse(item.question),
+      acceptedAnswer: { "@type": "Answer", text: plainProse(item.answer) },
     })),
   }
 }

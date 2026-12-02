@@ -1,6 +1,6 @@
 import type { BlogBlock } from "@/lib/blog"
 import { cn } from "@/lib/utils"
-import { Citations, Prose } from "./prose"
+import { Citations, Prose, type PostHref } from "./prose"
 
 /** Accent tile behind a step number (category colour, ~8 % tint). */
 const tint = (color: string) => ({ color, backgroundColor: `${color}14` })
@@ -15,12 +15,14 @@ export function BlockRenderer({
   number,
   color,
   citation,
+  postHref,
 }: {
   block: BlogBlock
   id?: string
   number?: number
   color: string
   citation: (n: number) => string
+  postHref: PostHref
 }) {
   switch (block.type) {
     case "heading":
@@ -42,7 +44,7 @@ export function BlockRenderer({
     case "paragraph":
       return (
         <p className="mb-5 text-[1.0625rem] leading-[1.75] text-ink/85">
-          <Prose text={block.text} />
+          <Prose text={block.text} postHref={postHref} />
           <Citations refs={block.refs} label={citation} />
         </p>
       )
@@ -53,7 +55,7 @@ export function BlockRenderer({
             <li key={i} className="flex items-start gap-3">
               <span aria-hidden="true" className="mt-[0.7rem] size-1.5 shrink-0 rounded-full bg-[var(--area)]" />
               <span className="text-[1.0625rem] leading-[1.75] text-ink/85">
-                <Prose text={item} />
+                <Prose text={item} postHref={postHref} />
                 <Citations refs={block.itemRefs?.[i]} label={citation} />
               </span>
             </li>
@@ -116,6 +118,18 @@ export function BlockRenderer({
           )}
         </figure>
       )
+    case "placeholder":
+      // Screenshot still to be made: shown while writing (next dev), left out of the build.
+      if (process.env.NODE_ENV !== "development") return null
+      return (
+        <figure className="my-10 max-w-[1040px]">
+          <div className="flex aspect-[2/1] flex-col items-center justify-center gap-2 rounded-tile border-2 border-dashed border-[var(--area)]/40 bg-white/60 p-6 text-center">
+            <span className="font-mono text-[0.7rem] font-semibold tracking-[0.2em] text-[var(--area)] uppercase">Screenshot folgt</span>
+            <span className="max-w-[52ch] text-[0.95rem] leading-snug text-ink/80">{block.description}</span>
+          </div>
+          <figcaption className="mt-3 text-center text-[0.85rem] leading-relaxed text-ink-muted">{block.caption}</figcaption>
+        </figure>
+      )
     case "numbered":
       return (
         <ol className="my-8 space-y-2.5">
@@ -142,7 +156,7 @@ export function BlockRenderer({
           <ul className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
             {block.items.map((item) => (
               <li key={item.title}>
-                <span className="block font-serif text-title-lg tracking-tight text-[var(--area)]">{item.title}</span>
+                <span className="block font-serif text-title-lg tracking-tight text-[var(--area)] lining-nums">{item.title}</span>
                 <span className="mt-1 block text-[0.9rem] leading-snug text-ink-muted">{item.description}</span>
               </li>
             ))}

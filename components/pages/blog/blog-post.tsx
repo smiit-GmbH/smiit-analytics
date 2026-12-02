@@ -3,16 +3,17 @@ import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, ExternalLink } from "
 import { Container } from "@/components/ui"
 import { CtaLink } from "@/components/cta-link"
 import { BLOG_CATEGORY_COLOR, formatBlogDate, readingMinutes, type BlogPost as BlogPostData } from "@/lib/blog"
+import { blogSlugs } from "@/lib/blog-posts"
 import type { Dictionary } from "@/lib/dictionary"
 import { HTML_LANG, type Locale } from "@/lib/i18n"
 import { LINKS } from "@/lib/links"
 import { rich } from "@/lib/rich"
-import { routePath } from "@/lib/routes"
+import { blogPostPath, routePath } from "@/lib/routes"
 import { fill } from "@/lib/text"
 import { BlockRenderer } from "./block-renderer"
 import { BlogToc, type TocItem } from "./blog-toc"
 import { CategoryPill } from "./category-pill"
-import { Prose } from "./prose"
+import { Prose, type PostHref } from "./prose"
 
 /**
  * A blog post in the style of www.smiit.de/de/blog/…: breadcrumb, category,
@@ -25,6 +26,9 @@ export function BlogPost({ lang, dict, post }: { lang: Locale; dict: Dictionary;
   const text = post.text[lang]
   const color = BLOG_CATEGORY_COLOR[post.category]
   const citation = (n: number) => fill(t.citation, { n })
+  // Links to other posts; one that is not published yet renders as plain text.
+  const published = new Set(blogSlugs())
+  const postHref: PostHref = (slug) => (published.has(slug) ? blogPostPath(lang, slug) : undefined)
 
   // Number the h2 sections: stable anchor ids for the table of contents.
   const blocks = text.blocks.map((block, i) => {
@@ -113,7 +117,7 @@ export function BlogPost({ lang, dict, post }: { lang: Locale; dict: Dictionary;
             </details>
 
             {blocks.map(({ block, id, number }, i) => (
-              <BlockRenderer key={i} block={block} id={id} number={number} color={color} citation={citation} />
+              <BlockRenderer key={i} block={block} id={id} number={number} color={color} citation={citation} postHref={postHref} />
             ))}
 
             {/* ── FAQ ── */}
@@ -133,7 +137,7 @@ export function BlogPost({ lang, dict, post }: { lang: Locale; dict: Dictionary;
                         />
                       </summary>
                       <p className="px-5 pb-5 text-[0.95rem] leading-relaxed text-ink/75 sm:px-6">
-                        <Prose text={item.answer} />
+                        <Prose text={item.answer} postHref={postHref} />
                       </p>
                     </details>
                   ))}

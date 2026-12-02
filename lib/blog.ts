@@ -10,6 +10,9 @@ import type { Locale } from "@/lib/i18n"
  * Prose conventions (all languages, Swiss spelling – "ss" instead of "ß",
  * «guillemets», 1’800 / CHF 3’722.03):
  * - `**bold**` for lead-ins, `` `code` `` for identifiers.
+ * - `[label](post:<slug>)` links to another post in the same language. Until
+ *   that post is registered in content/blog/index.ts the label renders as
+ *   plain text, so a post may link to one that is not published yet.
  * - Citations are not written into the text: `refs` / `itemRefs` point
  *   (1-based) into `sources` and render as superscript links.
  */
@@ -38,6 +41,12 @@ export type BlogBlock =
   | { type: "grid"; items: { title: string; description: string }[] }
   /** Process steps in a numbered grid. */
   | { type: "flow"; steps: string[] }
+  /**
+   * A screenshot still to be made: what it should show and its future caption.
+   * Visible only in `next dev` (dashed box), never in the build. Replace it with
+   * an `image` block once the file is in public/blog/<slug>/.
+   */
+  | { type: "placeholder"; description: string; caption: string }
 
 export type BlogSource = { title: string; url?: string }
 export type BlogFaqItem = { question: string; answer: string }
@@ -111,5 +120,15 @@ export function formatBlogDate(iso: string, pattern: string, months: readonly st
     .replace("{year}", String(year))
 }
 
-/** Plain text of a prose string: without `**` and backticks (meta tags, JSON-LD). */
-export const plainProse = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1")
+/** `[label](post:slug)` in prose; group 1 = label, group 2 = slug. */
+export const POST_LINK = /\[([^\]]+)\]\(post:([a-z0-9-]+)\)/g
+
+/** Slugs a prose string links to, in order. */
+export const postLinks = (s: string) => [...s.matchAll(POST_LINK)].map((m) => m[2])
+
+/** Plain text of a prose string: without `**`, backticks and link targets (meta tags, JSON-LD). */
+export const plainProse = (s: string) =>
+  s
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(POST_LINK, "$1")

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { BLOG_POSTS } from "@/content/blog"
-import { formatBlogDate, plainProse, readingMinutes } from "@/lib/blog"
+import { formatBlogDate, plainProse, postLinks, readingMinutes } from "@/lib/blog"
 import { listBlogSummaries } from "@/lib/blog-posts"
 import { locales } from "@/lib/i18n"
 import { blogPostPath } from "@/lib/routes"
@@ -18,6 +18,8 @@ describe("blog helpers", () => {
 
   it("strips prose markup", () => {
     expect(plainProse("**Fett** und `code`")).toBe("Fett und code")
+    expect(plainProse("Siehe [diesen Beitrag](post:my-post).")).toBe("Siehe diesen Beitrag.")
+    expect(postLinks("[a](post:x) und [b](post:y-2)")).toEqual(["x", "y-2"])
   })
 
   it("links every language version of a post", () => {
@@ -55,6 +57,11 @@ describe.each(BLOG_POSTS.map((p) => [p.slug, p] as const))("post %s", (_, post) 
       ]),
       faq: t.faq?.length,
       sources: t.sources?.map((s) => s.url),
+      // Links to other posts: same targets in the same order.
+      links: [
+        ...t.blocks.flatMap((b) => (b.type === "paragraph" ? postLinks(b.text) : b.type === "bullets" ? b.items.flatMap(postLinks) : [])),
+        ...(t.faq ?? []).flatMap((f) => postLinks(f.answer)),
+      ],
     }
   }
 
@@ -82,6 +89,6 @@ describe.each(BLOG_POSTS.map((p) => [p.slug, p] as const))("post %s", (_, post) 
   })
 
   it("emits FAQ JSON-LD without markup", () => {
-    for (const lang of locales) expect(JSON.stringify(buildBlogFaqJsonLd(lang, post.text[lang].faq ?? []))).not.toMatch(/\*\*|`/)
+    for (const lang of locales) expect(JSON.stringify(buildBlogFaqJsonLd(lang, post.text[lang].faq ?? []))).not.toMatch(/\*\*|`|\]\(post:/)
   })
 })

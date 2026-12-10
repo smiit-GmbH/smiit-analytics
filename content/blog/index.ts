@@ -1,4 +1,8 @@
 import type { BlogPost } from "@/lib/blog"
+import { de as aiAnalysisDe } from "./ai-analysis-for-bexio/de"
+import { en as aiAnalysisEn } from "./ai-analysis-for-bexio/en"
+import { fr as aiAnalysisFr } from "./ai-analysis-for-bexio/fr"
+import { it as aiAnalysisIt } from "./ai-analysis-for-bexio/it"
 import { de as reportsAndKpisDe } from "./bexio-reporting-reports-and-kpis/de"
 import { en as reportsAndKpisEn } from "./bexio-reporting-reports-and-kpis/en"
 import { fr as reportsAndKpisFr } from "./bexio-reporting-reports-and-kpis/fr"
@@ -15,6 +19,15 @@ import { it as powerBiToSaasIt } from "./smiit-analytics-from-power-bi-to-saas/i
  * and hreflang pick new entries up automatically.
  */
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "ai-analysis-for-bexio",
+    category: "features",
+    datePublished: "2026-12-10",
+    dateModified: "2026-12-10",
+    author: "Noah Neßlauer",
+    cover: { src: "/blog/ai-analysis-for-bexio/ai-report-editing.webp", width: 1950, height: 1054 },
+    text: { de: aiAnalysisDe, en: aiAnalysisEn, fr: aiAnalysisFr, it: aiAnalysisIt },
+  },
   {
     slug: "bexio-reporting-reports-and-kpis",
     category: "features",

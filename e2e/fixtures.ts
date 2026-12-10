@@ -42,6 +42,7 @@ export const ROUTES = [
   "blog/",
   "blog/smiit-analytics-from-power-bi-to-saas/",
   "blog/bexio-reporting-reports-and-kpis/",
+  "blog/ai-analysis-for-bexio/",
 ] as const
 
 /** The demo dashboards' reference date (lib/demo/clock.ts): screenshots show the same months every day. */

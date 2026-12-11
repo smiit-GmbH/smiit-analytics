@@ -26,7 +26,10 @@ export function Header({ lang, dict, languageHomeOnly }: HeaderProps) {
   const [open, setOpen] = React.useState(false)
   const [scrolled, setScrolled] = React.useState(false)
   const toggleRef = React.useRef<HTMLButtonElement>(null)
-  const items = NAV_SECTIONS.map((s) => ({ href: routePath(lang, "home", SECTIONS[s]), label: t.items[s] }))
+  const items = [
+    ...NAV_SECTIONS.map((s) => ({ href: routePath(lang, "home", SECTIONS[s]), label: t.items[s] })),
+    { href: routePath(lang, "blog"), label: t.blog },
+  ]
 
   useScrollListener(React.useCallback(() => setScrolled(window.scrollY > 8), []))
 
@@ -54,6 +57,12 @@ export function Header({ lang, dict, languageHomeOnly }: HeaderProps) {
         <Logo href={routePath(lang)} label={common.homeLabel} productName={common.productName} priority />
 
         <div className="ml-auto flex items-center gap-2">
+          <a
+            href={routePath(lang, "blog")}
+            className="hidden rounded-control px-3 py-2 text-sm font-medium text-ink/80 hover:bg-black/5 hover:text-ink md:inline-flex"
+          >
+            {t.blog}
+          </a>
           <a
             href={LINKS.login}
             data-track="header_login"

@@ -13,6 +13,7 @@ export const ROUTES = {
   terms: "terms",
   dpa: "dpa",
   demo: "demo",
+  blog: "blog",
 } as const
 
 export type Route = keyof typeof ROUTES
@@ -34,6 +35,7 @@ export function routeOfSegment(segment: string): Route | null {
 export const PUBLIC_ROUTES: { route: Route; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
   { route: "home", priority: 1, changeFrequency: "monthly" },
   { route: "demo", priority: 0.6, changeFrequency: "monthly" },
+  { route: "blog", priority: 0.7, changeFrequency: "monthly" },
   { route: "legalNotice", priority: 0.2, changeFrequency: "yearly" },
   { route: "privacy", priority: 0.2, changeFrequency: "yearly" },
   { route: "terms", priority: 0.2, changeFrequency: "yearly" },
@@ -44,6 +46,11 @@ export const PUBLIC_ROUTES: { route: Route; priority: number; changeFrequency: "
 export function routePath(lang: Locale, route: Route = "home", hash?: string) {
   const segment = ROUTES[route]
   return `/${lang}/${segment ? `${segment}/` : ""}${hash ? `#${hash}` : ""}`
+}
+
+/** Path of a blog post: "/de/blog/<slug>/". */
+export function blogPostPath(lang: Locale, slug: string) {
+  return `${routePath(lang, "blog")}${slug}/`
 }
 
 /** Section anchors of the home page. */

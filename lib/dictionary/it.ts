@@ -67,6 +67,8 @@ export const it: Dictionary = {
     login: "Login",
     menuOpen: "Apri menu",
     menuClose: "Chiudi menu",
+    /** Link to the blog (header, mobile menu, footer). */
+    blog: "Blog",
   },
 
   home: {
@@ -656,6 +658,52 @@ export const it: Dictionary = {
       "Scoprite in circa due minuti come smiit Analytics trasforma i vostri dati bexio in dashboard pronte all'uso: fatturato, liquidità, crediti, progetti e domande all'IA.",
     intro:
       "Come i vostri dati bexio diventano un reporting pronto all'uso: dashboard, report personalizzati e risposte dell'IA alle vostre domande.",
+  },
+
+  blog: {
+    meta: {
+      title: "Blog sul reporting per bexio: prodotto, funzioni, pratica",
+      description:
+        "Articoli su smiit Analytics: strategia di prodotto, nuove funzionalità e resoconti di esperienza sinceri su reporting e analisi per bexio.",
+    },
+    eyebrow: "Blog",
+    title: "Dietro le quinte di *smiit Analytics*",
+    intro:
+      "Come sviluppiamo smiit Analytics, cosa c'è di nuovo e cosa impariamo strada facendo: strategia di prodotto, funzionalità e resoconti di esperienza sul reporting per bexio.",
+    count: { one: "1 articolo", other: "{n} articoli" },
+    filterLabel: "Filtra gli articoli per categoria",
+    all: "Tutti",
+    categories: { productStrategy: "Strategia di prodotto", features: "Funzionalità", experience: "Resoconti di esperienza" },
+    emptyCategory: "In questa categoria non ci sono ancora articoli. Torni a trovarci presto.",
+    readArticle: "Leggi l'articolo",
+    backToOverview: "Tutti gli articoli",
+    contents: "Indice",
+    by: "di",
+    readingTime: "{n} min di lettura",
+    faq: "Domande frequenti",
+    sources: "Fonti e approfondimenti",
+    citation: "Fonte {n}",
+    breadcrumb: "Percorso di navigazione",
+    cta: {
+      title: "Analizzi i Suoi dati bexio *in autonomia*",
+      text: "Colleghi bexio in 5 minuti e veda subito fatturato, bilancio e cash flow. Gratis per 30 giorni.",
+      button: "Prova gratuita di 30 giorni",
+    },
+    date: "{day} {month} {year}",
+    months: [
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre",
+    ],
   },
 
   error: {

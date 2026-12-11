@@ -45,6 +45,11 @@ export function Footer({ lang, dict }: { lang: Locale; dict: FooterDict }) {
               </li>
             ))}
             <li>
+              <a href={routePath(lang, "blog")} className={linkClass}>
+                {nav.blog}
+              </a>
+            </li>
+            <li>
               <a href={LINKS.login} data-track="footer_login" className={linkClass}>
                 {nav.login}
               </a>

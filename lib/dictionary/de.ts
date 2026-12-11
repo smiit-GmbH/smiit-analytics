@@ -73,6 +73,8 @@ export const de = {
     login: "Login",
     menuOpen: "Menü öffnen",
     menuClose: "Menü schliessen",
+    /** Link to the blog (header, mobile menu, footer). */
+    blog: "Blog",
   },
 
   home: {
@@ -670,6 +672,43 @@ export const de = {
     description:
       "Sehen Sie in rund zwei Minuten, wie smiit Analytics aus Ihren bexio-Daten fertige Dashboards macht: Umsatz, Liquidität, Forderungen, Projekte und Fragen an die KI.",
     intro: "So wird aus Ihren bexio-Daten ein fertiges Reporting: Dashboards, eigene Berichte und Antworten der KI auf Ihre Fragen.",
+  },
+
+  /** /de/blog/ and the posts (content: content/blog/, one file per language). */
+  blog: {
+    meta: {
+      title: "Blog zu Reporting für bexio: Produkt, Funktionen, Praxis",
+      description:
+        "Beiträge zu smiit Analytics: Produktstrategie, neue Funktionen und ehrliche Erfahrungsberichte rund um Reporting und Auswertungen für bexio.",
+    },
+    eyebrow: "Blog",
+    title: "Einblicke in *smiit Analytics*",
+    intro:
+      "Wie wir smiit Analytics bauen, was neu ist und was wir dabei lernen: Produktstrategie, Funktionen und Erfahrungsberichte rund um Reporting für bexio.",
+    count: { one: "1 Beitrag", other: "{n} Beiträge" },
+    filterLabel: "Beiträge nach Kategorie filtern",
+    all: "Alle",
+    /** Keys: BLOG_CATEGORIES in lib/blog.ts. */
+    categories: { productStrategy: "Produktstrategie", features: "Funktionen", experience: "Erfahrungsberichte" },
+    emptyCategory: "In dieser Kategorie gibt es noch keine Beiträge. Schauen Sie bald wieder vorbei.",
+    readArticle: "Beitrag lesen",
+    backToOverview: "Alle Beiträge",
+    contents: "Inhalt",
+    by: "von",
+    readingTime: "{n} Min. Lesezeit",
+    faq: "Häufige Fragen",
+    sources: "Quellen und weiterführende Literatur",
+    /** Screen-reader name of a citation link "[3]". */
+    citation: "Quelle {n}",
+    breadcrumb: "Brotkrümelnavigation",
+    cta: {
+      title: "Ihre bexio-Daten *selbst* auswerten",
+      text: "Verbinden Sie bexio in 5 Minuten und sehen Sie sofort Umsatz, Bilanz und Cashflow. 30 Tage kostenlos testen.",
+      button: "30 Tage kostenlos testen",
+    },
+    /** Date of a post: {day}, {month} (from `months`), {year}. */
+    date: "{day}. {month} {year}",
+    months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
   },
 
   error: {

@@ -69,6 +69,8 @@ export const en: Dictionary = {
     login: "Login",
     menuOpen: "Open menu",
     menuClose: "Close menu",
+    /** Link to the blog (header, mobile menu, footer). */
+    blog: "Blog",
   },
 
   home: {
@@ -660,6 +662,39 @@ export const en: Dictionary = {
     description:
       "See in about two minutes how smiit Analytics turns your bexio data into ready-made dashboards: revenue, liquidity, receivables, projects and questions to the AI.",
     intro: "How your bexio data becomes ready-made reporting: dashboards, your own reports and AI answers to your questions.",
+  },
+
+  blog: {
+    meta: {
+      title: "Blog on bexio reporting: product, features, practice",
+      description:
+        "Articles about smiit Analytics: product strategy, new features and honest experience reports on reporting and analytics for bexio.",
+    },
+    eyebrow: "Blog",
+    title: "Inside *smiit Analytics*",
+    intro:
+      "How we build smiit Analytics, what is new and what we learn along the way: product strategy, features and experience reports on reporting for bexio.",
+    count: { one: "1 article", other: "{n} articles" },
+    filterLabel: "Filter articles by category",
+    all: "All",
+    categories: { productStrategy: "Product strategy", features: "Features", experience: "Experience reports" },
+    emptyCategory: "There are no articles in this category yet. Please check back soon.",
+    readArticle: "Read article",
+    backToOverview: "All articles",
+    contents: "Contents",
+    by: "by",
+    readingTime: "{n} min read",
+    faq: "Frequently asked questions",
+    sources: "Sources and further reading",
+    citation: "Source {n}",
+    breadcrumb: "Breadcrumb",
+    cta: {
+      title: "Analyse your bexio data *yourself*",
+      text: "Connect bexio in 5 minutes and see revenue, balance sheet and cash flow straight away. Free for 30 days.",
+      button: "Try free for 30 days",
+    },
+    date: "{day} {month} {year}",
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   },
 
   error: {

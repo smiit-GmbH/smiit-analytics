@@ -33,7 +33,17 @@ export { expect }
 
 export const LOCALES = ["de", "en", "fr", "it"] as const
 export const HTML_LANG = { de: "de-CH", en: "en", fr: "fr-CH", it: "it-CH" } as const
-export const ROUTES = ["", "legal-notice/", "privacy/", "terms/", "dpa/"] as const
+export const ROUTES = [
+  "",
+  "legal-notice/",
+  "privacy/",
+  "terms/",
+  "dpa/",
+  "blog/",
+  "blog/smiit-analytics-from-power-bi-to-saas/",
+  "blog/bexio-reporting-reports-and-kpis/",
+  "blog/ai-analysis-for-bexio/",
+] as const
 
 /** The demo dashboards' reference date (lib/demo/clock.ts): screenshots show the same months every day. */
 export async function freezeDemoClock(page: Page) {
